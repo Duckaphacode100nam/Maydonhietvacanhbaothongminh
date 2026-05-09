@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Temperature Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SMART TEMPERATURE DASHBOARD</h1>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h2>🌡 Temperature</h2>
+
+                <p id="temp">0 °C</p>
+            </div>
+
+            <div class="card">
+                <h2>💧 Humidity</h2>
+
+                <p id="hum">0 %</p>
+            </div>
+
+        </div>
+
+        <div class="chart-box">
+
+            <canvas id="tempChart"></canvas>
+
+        </div>
+
+        <div id="warning"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
