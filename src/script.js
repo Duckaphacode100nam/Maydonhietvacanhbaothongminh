@@ -2,10 +2,19 @@ const tempText = document.getElementById("temp");
 const humText = document.getElementById("hum");
 const warning = document.getElementById("warning");
 
+const minText = document.getElementById("min");
+const maxText = document.getElementById("max");
+const avgText = document.getElementById("avg");
+
 const ctx = document.getElementById('tempChart');
 
 let labels = [];
 let tempData = [];
+
+let minTemp = 999;
+let maxTemp = -999;
+let sumTemp = 0;
+let count = 0;
 
 const chart = new Chart(ctx, {
     type: 'line',
@@ -15,61 +24,77 @@ const chart = new Chart(ctx, {
 
         datasets: [{
             label: 'Temperature',
-
             data: tempData,
-
-            borderColor: '#00a896',
-
-            backgroundColor: 'rgba(0,168,150,0.2)',
-
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56,189,248,0.2)',
             fill: true,
-
             tension: 0.4
         }]
+    },
+
+    options: {
+        responsive: true,
+
+        plugins:{
+            legend:{
+                labels:{
+                    color:'white'
+                }
+            }
+        },
+
+        scales:{
+            x:{
+                ticks:{color:'white'}
+            },
+            y:{
+                ticks:{color:'white'}
+            }
+        }
     }
 });
 
 async function getData(){
 
-    try{
+    const response = await fetch("http://IP_ESP32/data");
 
-        const response = await fetch("http://172.17.161.94/data");
+    const data = await response.json();
 
-        const data = await response.json();
+    tempText.innerHTML = data.temperature + "°C";
+    humText.innerHTML = data.humidity + "%";
 
-        tempText.innerHTML = data.temperature + " °C";
+    if(data.temperature < minTemp) minTemp = data.temperature;
+    if(data.temperature > maxTemp) maxTemp = data.temperature;
 
-        humText.innerHTML = data.humidity + " %";
+    sumTemp += data.temperature;
+    count++;
 
-        if(data.temperature >= 35){
+    const avg = (sumTemp / count).toFixed(1);
 
-            warning.innerHTML = "⚠ HIGH TEMPERATURE WARNING";
+    minText.innerHTML = minTemp + "°C";
+    maxText.innerHTML = maxTemp + "°C";
+    avgText.innerHTML = avg + "°C";
 
-        }
-        else{
-
-            warning.innerHTML = "";
-        }
-
-        const time = new Date().toLocaleTimeString();
-
-        labels.push(time);
-
-        tempData.push(data.temperature);
-
-        if(labels.length > 10){
-
-            labels.shift();
-            tempData.shift();
-        }
-
-        chart.update();
-
+    if(data.temperature >= 35){
+        warning.innerHTML = "⚠ HIGH TEMPERATURE DETECTED";
     }
-    catch(error){
-
-        console.log(error);
+    else{
+        warning.innerHTML = "✅ SYSTEM RUNNING NORMALLY";
     }
+
+    const time = new Date().toLocaleTimeString();
+
+    labels.push(time);
+    tempData.push(data.temperature);
+
+    if(labels.length > 10){
+        labels.shift();
+        tempData.shift();
+    }
+
+    chart.update();
 }
 
 setInterval(getData,2000);
+
+getData();

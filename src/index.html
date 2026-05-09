@@ -5,11 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart Temperature Dashboard</title>
+    <title>Smart Environment Monitoring</title>
 
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 
@@ -17,31 +22,73 @@
 
     <div class="container">
 
-        <h1>SMART TEMPERATURE DASHBOARD</h1>
+        <div class="header">
+            <h1>SMART ENVIRONMENT MONITORING</h1>
+            <p>Realtime Temperature & Humidity Dashboard</p>
+        </div>
 
-        <div class="card-container">
+        <div class="top-grid">
 
-            <div class="card">
-                <h2>🌡 Temperature</h2>
+            <div class="card big-card">
 
-                <p id="temp">0 °C</p>
+                <div class="card-title">🌡 TEMPERATURE</div>
+
+                <div class="main-value" id="temp">0°C</div>
+
+                <div class="status online">SYSTEM ONLINE</div>
+
             </div>
 
-            <div class="card">
-                <h2>💧 Humidity</h2>
+            <div class="side-cards">
 
-                <p id="hum">0 %</p>
+                <div class="card small-card">
+
+                    <div class="card-title">💧 HUMIDITY</div>
+
+                    <div class="small-value" id="hum">0%</div>
+
+                </div>
+
+                <div class="card small-card">
+
+                    <div class="card-title">📶 WIFI STATUS</div>
+
+                    <div class="wifi-status">CONNECTED</div>
+
+                </div>
+
             </div>
 
         </div>
 
-        <div class="chart-box">
+        <div class="chart-card">
+
+            <h2>Realtime Temperature Chart</h2>
 
             <canvas id="tempChart"></canvas>
 
         </div>
 
-        <div id="warning"></div>
+        <div class="bottom-grid">
+
+            <div class="info-card">
+                <h3>MIN</h3>
+                <p id="min">0°C</p>
+            </div>
+
+            <div class="info-card">
+                <h3>MAX</h3>
+                <p id="max">0°C</p>
+            </div>
+
+            <div class="info-card">
+                <h3>AVERAGE</h3>
+                <p id="avg">0°C</p>
+            </div>
+
+        </div>
+
+        <div id="warning" class="warning-box"></div>
 
     </div>
 
