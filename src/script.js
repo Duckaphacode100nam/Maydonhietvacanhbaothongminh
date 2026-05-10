@@ -2,6 +2,9 @@ const tempText = document.getElementById("temp");
 const humText = document.getElementById("hum");
 const warning = document.getElementById("warning");
 
+// Use the current page host when possible, otherwise fall back to the ESP32 AP IP.
+const ESP_IP = window.location.hostname || "192.168.4.1";
+
 const minText = document.getElementById("min");
 const maxText = document.getElementById("max");
 const avgText = document.getElementById("avg");
@@ -55,13 +58,25 @@ const chart = new Chart(ctx, {
 });
 
 async function getData(){
+    let data;
 
-    const response = await fetch("http://IP_ESP32/data");
+    try {
+        const url = ESP_IP ? `http://${ESP_IP}/data` : `/data`;
+        const response = await fetch(url);
 
-    const data = await response.json();
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    tempText.innerHTML = data.temperature + "°C";
-    humText.innerHTML = data.humidity + "%";
+        data = await response.json();
+
+        tempText.innerHTML = data.temperature + "°C";
+        humText.innerHTML = data.humidity + "%";
+        warning.innerHTML = "✅ SYSTEM RUNNING NORMALLY";
+    }
+    catch (err){
+        console.error('Failed to fetch data:', err);
+        warning.innerHTML = '❌ Không thể lấy dữ liệu: ' + err.message;
+        return;
+    }
 
     if(data.temperature < minTemp) minTemp = data.temperature;
     if(data.temperature > maxTemp) maxTemp = data.temperature;
